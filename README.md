@@ -35,7 +35,7 @@ The system ensures safe, atomic stock decrement to prevent overselling:
   ```
 - This avoids race conditions, even if multiple threads or service instances try to sell products simultaneously.
 
-## Using the API (Swagger)
+## Testing Using the API (Swagger)
 After the application is running:
 - Open Swagger UI:
   - [http://localhost:8080/swagger-ui.html](http://localhost:8080/swagger-ui.html)
@@ -44,14 +44,16 @@ After the application is running:
   - **POST** `/v1/products/sell`
 - Responses indicate success or return validation/stock errors.
 
-## Testing
-- **Integration tests** use [Testcontainers](https://www.testcontainers.org/) for database isolation.
-- **Unit and edge case tests** ensure correctness of stock operations.
 
 ## Possible Enhancements & Production Considerations
+
 **Security:**
 - Add OAuth2/JWT for authentication/authorization
 - Enforce HTTPS/TLS for all endpoints
+
+**Test Container**
+- **Integration tests** use [Testcontainers](https://www.testcontainers.org/) for database isolation.
+- **Unit and edge case tests** ensure correctness of stock operations.
 
 **Transaction Management:**
 - For distributed deployments, consider distributed locks (e.g., Redis) for strict ordering
@@ -68,6 +70,12 @@ After the application is running:
 **Reliability:**
 - Implement rate limiting, circuit breakers, and health checks
 - Use environment variables for all configurations
+
+**Orchestration:**
+- Use Kubernetes for container orchestration in production.
+
+**Infrastructure:**
+- Use Terraform for infrastructure provisioning and management.
 
 ## Assumptions
 - The system prioritizes correctness and safety in concurrent and multi-instance scenarios.
